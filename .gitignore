@@ -1,0 +1,17 @@
+# 빌드 결과물
+target/
+dist/
+transfer/
+
+# 실행 데이터 (작업 설정·로그 — 서버 주소·토큰이 들어 있을 수 있음)
+data/
+logs/
+
+# 압축본
+*.7z
+*.zip
+
+# IDE
+*.iml
+.idea/
+.vscode/

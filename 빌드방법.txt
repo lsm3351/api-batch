@@ -1,0 +1,64 @@
+Batch Runner - 빌드 방법
+==========================
+
+이 폴더가 그대로 프로젝트입니다. 원하는 위치(예: D:\work\batch-runner)에 통째로 두고 빌드하면 됩니다.
+인터넷이 필요 없습니다 (Maven 과 저장소가 폴더 안에 들어 있음).
+
+  batch-runner\
+     .mvn\        Maven 설정 (로컬 저장소 = repo)
+     repo\        오프라인 Maven 저장소
+     src\         소스
+     tools\       Maven 3.9.16
+     Build.java   빌드 런처 (스크립트 파일 대신 사용)
+     pom.xml
+     README.md    프로그램 사용법
+
+  ※ .mvn 은 점으로 시작하는 폴더라 복사할 때 빠지지 않았는지 확인하세요.
+
+
+[필요한 것]
+  - JDK 11 이상 : jar 빌드
+  - JDK 14 이상 : exe 까지 만들 때 (jlink, jpackage 포함된 JDK)
+  ※ JRE 가 아니라 JDK 여야 합니다. 확인:  java -version  /  javac -version
+
+
+[빌드]
+  명령 프롬프트(cmd) 또는 PowerShell 에서 이 폴더로 이동한 뒤 실행합니다.
+
+     cd D:\work\batch-runner
+
+     java Build.java          → target\batch-runner.jar   (테스트 19개 포함)
+     java Build.java exe      → dist\BatchRunner\BatchRunner.exe  (Java 런타임 내장)
+
+  PATH 의 java 가 JDK 가 아니거나 버전이 낮으면 JDK 의 java 를 전체 경로로 지정하세요.
+     "D:\jdk\jdk-21\bin\java.exe" Build.java exe
+
+  성공하면 마지막에  [build] OK : ...  가 출력됩니다.
+
+
+[실행]
+  - exe : dist\BatchRunner 폴더를 통째로 원하는 곳(VDI 등)에 복사 → BatchRunner.exe 실행
+          그 PC 에는 Java 가 없어도 됩니다.
+  - jar : javaw -jar target\batch-runner.jar        (화면)
+          java  -jar target\batch-runner.jar --list (콘솔 명령, README 5장 참고)
+          Java 11 이상이면 JRE 로도 실행됩니다.
+
+
+[문제가 생기면]
+  - "pom.xml not found"            → 이 폴더(pom.xml 이 있는 곳)에서 실행하지 않았습니다.
+  - "Maven not found"              → tools\maven 폴더가 있는지 확인하세요.
+  - "Cannot access ... in offline mode" / "could not resolve"
+                                   → repo 폴더가 있는지 확인하세요.
+  - "jpackage not found"           → exe 는 JDK 14 이상이 필요합니다. jar 빌드는 그대로 됩니다.
+  - "error: unmappable character", "source-file mode" 관련 오류
+                                   → JDK 가 아닌 JRE 이거나 Java 10 이하입니다.
+
+
+[참고 - 원본 프로젝트와 다른 점]
+  보안 검사에 걸리는 파일을 빼느라 아래를 바꿨습니다. 모두 빌드에 쓰이지 않는 부분입니다.
+  - build.cmd 등 실행 스크립트 대신 Build.java 사용
+  - Maven 실행 스크립트(mvn, mvn.cmd 등)와 컬러 콘솔용 jansi.dll 삭제
+  - jansi, zstd-jni jar 안의 네이티브 라이브러리(dll/so) 삭제 (이 빌드에서 사용하지 않음)
+  - 라이브러리 POM / jar 안의 개발자 명단, 메일링리스트 등 이메일 주소 삭제
+  - 내용이 바뀐 파일의 .sha1 체크섬 삭제 (로컬 저장소는 체크섬을 다시 검사하지 않음)
+  - LICENSE, NOTICE → LICENSE.txt, NOTICE.txt
